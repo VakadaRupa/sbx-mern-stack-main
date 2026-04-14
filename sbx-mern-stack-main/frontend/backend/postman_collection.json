@@ -1,0 +1,1324 @@
+{
+  "info": {
+    "name": "Django MongoDB Auth Backend",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Collection for signup, login, and permission-related API calls.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"confirm_password\": \"password123\",\n  \"role\": \"viewer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/signup/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) { pm.environment.set('token', json.token); }",
+                  "if (json.user && json.user.id) { pm.environment.set('user_id', json.user.id); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) { pm.environment.set('token', json.token); }",
+                  "if (json.user && json.user.id) { pm.environment.set('user_id', json.user.id); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get User (Permissions)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/user/{{user_id}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "user",
+                "{{user_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Batch Production",
+      "item": [
+        {
+          "name": "Create Batch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"productionDate\": \"2026-03-17\",\n  \"totalUnitsProduced\": 100,\n  \"totalUnitsPassed\": 98,\n  \"totalFailedUnits\": 2,\n  \"qcApproval\": \"Pending\",\n  \"approvedBy\": \"\",\n  \"approvalDate\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/batches/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "batches"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batches",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/batches/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "batches"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Batch (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/batches/{{batchId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "batches",
+                "{{batchId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"productionDate\": \"2026-03-18\",\n  \"totalUnitsProduced\": 105,\n  \"totalUnitsPassed\": 100,\n  \"totalFailedUnits\": 5,\n  \"qcApproval\": \"Approved\",\n  \"approvedBy\": \"QA\",\n  \"approvalDate\": \"2026-03-18\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Batch",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/batches/{{batchId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "batches",
+                "{{batchId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Batch Table",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/table/?batchNumber={{batchNumber}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "table"
+              ],
+              "query": [
+                {
+                  "key": "batchNumber",
+                  "value": "{{batchNumber}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Sample Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/batch/table/?batchNumber=BATCH-0002",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "batch",
+                    "table"
+                  ],
+                  "query": [
+                    {
+                      "key": "batchNumber",
+                      "value": "BATCH-0002"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"batch\": {\n      \"batchNumber\": \"BATCH-0002\",\n      \"productionDate\": \"2026-03-19\",\n      \"id\": \"...\",\n      \"totalUnitsProduced\": 2,\n      \"totalUnitsPassed\": 1,\n      \"totalFailedUnits\": 1,\n      \"history\": [\n        {\n          \"stage\": \"Electrical Testing\",\n          \"deviceId\": \"DEVICE-1001\",\n          \"status\": \"Completed\",\n          \"testsCompleted\": false,\n          \"testSummary\": {\n            \"electrical\": \"Pass\",\n            \"assembly\": \"Pending\",\n            \"functional\": \"Pending\",\n            \"system\": \"Pending\"\n          },\n          \"timestamp\": \"2026-03-19T09:30:00Z\",\n          \"updatedBy\": \"Engineer A\"\n        },\n        {\n          \"stage\": \"QC Approval\",\n          \"deviceId\": null,\n          \"status\": \"Rejected\",\n          \"testsCompleted\": false,\n          \"testSummary\": {},\n          \"timestamp\": \"2026-03-19T13:00:00Z\",\n          \"updatedBy\": \"QC Manager\",\n          \"remarks\": \"Batch rejected due to device failure\"\n        }\n      ]\n    },\n    \"devices\": [],\n    \"tests\": [],\n    \"observationReports\": [],\n    \"reworkRecords\": [],\n    \"labelingRecords\": [],\n    \"packingRecords\": [],\n    \"qcApprovals\": [],\n    \"quarantineRecords\": [],\n    \"releaseRecords\": []\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Batch Hierarchy",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/table/hierarchy/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "table",
+                "hierarchy"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Devices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/devices/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/devices/{{deviceId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "devices",
+                "{{deviceId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"{{deviceId}}\",\n  \"serialNumber\": \"SN-UPDATED\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/devices/{{deviceId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "devices",
+                "{{deviceId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"serialNumber\": \"SN12345\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/devices/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"testCategory\": \"Functional\",\n  \"testStatus\": \"Pass\",\n  \"testedBy\": \"Charlie\",\n  \"date\": \"2026-03-17\",\n  \"remarks\": \"All good\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Electrical Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"testCategory\": \"Electrical\",\n  \"testStatus\": \"Pass\",\n  \"testedBy\": \"Alice\",\n  \"date\": \"2026-03-17\",\n  \"remarks\": \"All good\",\n  \"pcbVersion\": \"v1\",\n  \"inputVoltage\": \"12V\",\n  \"outputVoltage\": \"5V\",\n  \"currentConsumption\": \"0.25A\",\n  \"continuityTest\": \"Pass\",\n  \"shortCircuitCheck\": \"Pass\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/electrical-tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "electrical-tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assembly Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"testCategory\": \"Assembly\",\n  \"testStatus\": \"Pass\",\n  \"testedBy\": \"Bob\",\n  \"date\": \"2026-03-17\",\n  \"remarks\": \"All fixtures in place\",\n  \"mechanicalAssemblyStatus\": \"Pass\",\n  \"connectorCheck\": \"OK\",\n  \"componentMounting\": \"Verified\",\n  \"screwTightness\": \"Verified\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/assembly-tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "assembly-tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Functional Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"testCategory\": \"Functional\",\n  \"testStatus\": \"Pass\",\n  \"testedBy\": \"Charlie\",\n  \"date\": \"2026-03-17\",\n  \"remarks\": \"All functional checks OK\",\n  \"firmwareVersion\": \"1.0.0\",\n  \"bootTest\": \"Pass\",\n  \"sensorTest\": \"Pass\",\n  \"buttonTest\": \"Pass\",\n  \"communicationTest\": \"Pass\",\n  \"displayTest\": \"Pass\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/functional-tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "functional-tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "System Test",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"testCategory\": \"System\",\n  \"testStatus\": \"Pass\",\n  \"testedBy\": \"Dana\",\n  \"date\": \"2026-03-17\",\n  \"remarks\": \"System integration passed\",\n  \"systemIntegrationTest\": \"Pass\",\n  \"loadTestResult\": \"OK\",\n  \"networkTest\": \"Pass\",\n  \"stabilityTestDuration\": \"24\",\n  \"finalSystemStatus\": \"Approved\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/system-tests/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "system-tests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Observation Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/observation-reports/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "observation-reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Observation Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEVICE-0001\",\n  \"issueType\": \"Electrical\",\n  \"issueDescription\": \"Voltage out of range\",\n  \"rootCause\": \"Faulty regulator\",\n  \"recommendedAction\": \"Replace regulator\",\n  \"assignedTo\": \"Maintenance\",\n  \"status\": \"Open\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/observation-reports/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "observation-reports"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Rework Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/rework-records/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "rework-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Rework Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"DEVICE-0001\",\n  \"observationId\": \"OBS-0001\",\n  \"reworkDetails\": \"Replaced connector\",\n  \"performedBy\": \"Technician\",\n  \"date\": \"2026-03-17\",\n  \"status\": \"Completed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/rework-records/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "rework-records"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Labeling",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceSerialNumber\": \"SN12345\",\n  \"batchNumber\": \"BATCH-0001\",\n  \"manufacturingDate\": \"2026-03-17\",\n  \"qcPassedLabel\": \"Yes\",\n  \"labelAppliedBy\": \"Eve\",\n  \"date\": \"2026-03-17\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/labeling/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "labeling"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Packing Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/packing/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "packing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Packing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packingId\": \"PKG-0001\",\n  \"deviceSerial\": \"SN12345\",\n  \"packagingType\": \"Box\",\n  \"accessoriesIncluded\": \"Yes\",\n  \"packedBy\": \"Frank\",\n  \"date\": \"2026-03-17\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/packing/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "packing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get QC Approvals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/qc-approvals/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "qc-approvals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "QC Approval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchNumber\": \"BATCH-0001\",\n  \"totalUnitsProduced\": 100,\n  \"totalUnitsPassed\": 98,\n  \"totalFailedUnits\": 2,\n  \"qcApproval\": \"Approved\",\n  \"approvedBy\": \"Gina\",\n  \"approvalDate\": \"2026-03-17\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/qc-approvals/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "qc-approvals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Quarantine Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/quarantine/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "quarantine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quarantine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quarantineId\": \"QTN-0001\",\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceSerial\": \"SN12345\",\n  \"reason\": \"Functional Failure\",\n  \"actionRequired\": \"Repair\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/quarantine/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "quarantine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Releases",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/releases/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "releases"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouse Records",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Warehouse Summary",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/batch/warehouse/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "batch",
+                    "warehouse"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"warehouse\": {\n      \"warehouseId\": \"WH-01\",\n      \"warehouseType\": \"Finished\"\n    },\n    \"summary\": {\n      \"totalDevices\": 8,\n      \"totalPassed\": 5,\n      \"totalFailed\": 3\n    },\n    \"batches\": [\n      {\n        \"batchId\": \"BATCH-0003\",\n        \"batchSummary\": {\n          \"totalDevices\": 5,\n          \"passed\": 3,\n          \"failed\": 2\n        },\n        \"series\": [\n          {\n            \"seriesCode\": \"ABC\",\n            \"seriesSummary\": {\n              \"totalDevices\": 3,\n              \"passed\": 2,\n              \"failed\": 1\n            },\n            \"devices\": [\n              { \"deviceId\": \"DEV-001\", \"serialNumber\": \"ABC-001\", \"status\": \"Passed\", \"isOld\": false },\n              { \"deviceId\": \"DEV-002\", \"serialNumber\": \"ABC-002\", \"status\": \"Failed\", \"isOld\": false },\n              { \"deviceId\": \"DEV-003\", \"serialNumber\": \"ABC-003\", \"status\": \"Passed\", \"isOld\": true }\n            ]\n          },\n          {\n            \"seriesCode\": \"ABB\",\n            \"seriesSummary\": {\n              \"totalDevices\": 2,\n              \"passed\": 1,\n              \"failed\": 1\n            },\n            \"devices\": [\n              { \"deviceId\": \"DEV-004\", \"serialNumber\": \"ABB-001\", \"status\": \"Passed\", \"isOld\": false },\n              { \"deviceId\": \"DEV-005\", \"serialNumber\": \"ABB-002\", \"status\": \"Failed\", \"isOld\": true }\n            ]\n          }\n        ]\n      },\n      {\n        \"batchId\": \"BATCH-0004\",\n        \"batchSummary\": {\n          \"totalDevices\": 3,\n          \"passed\": 2,\n          \"failed\": 1\n        },\n        \"series\": [\n          {\n            \"seriesCode\": \"XYZ\",\n            \"seriesSummary\": {\n              \"totalDevices\": 3,\n              \"passed\": 2,\n              \"failed\": 1\n            },\n            \"devices\": [\n              { \"deviceId\": \"DEV-006\", \"serialNumber\": \"XYZ-001\", \"status\": \"Passed\", \"isOld\": false },\n              { \"deviceId\": \"DEV-007\", \"serialNumber\": \"XYZ-002\", \"status\": \"Passed\", \"isOld\": true },\n              { \"deviceId\": \"DEV-008\", \"serialNumber\": \"XYZ-003\", \"status\": \"Failed\", \"isOld\": false }\n            ]\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Warehouse Record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"warehouseId\": \"WH-20260319120000-abc123\",\n  \"warehouseType\": \"Finished\",\n  \"batchNumber\": \"BATCH-0001\",\n  \"deviceId\": \"DEV-123\",\n  \"deviceSerial\": \"SN-123\",\n  \"storageLocation\": \"Rack A1\",\n  \"quantity\": 1,\n  \"status\": \"Stored\",\n  \"entryDate\": \"2026-01-01T12:00:00Z\",\n  \"exitDate\": \"\",\n  \"handledBy\": \"operator1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Warehouse Records (Bulk)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"warehouse\": {\n    \"warehouseId\": \"WH-01\",\n    \"warehouseType\": \"Finished\"\n  },\n  \"summary\": {\n    \"totalDevices\": 8,\n    \"totalPassed\": 5,\n    \"totalFailed\": 3\n  },\n  \"batches\": [\n    {\n      \"batchId\": \"BATCH-0003\",\n      \"batchSummary\": {\n        \"totalDevices\": 5,\n        \"passed\": 3,\n        \"failed\": 2\n      },\n      \"series\": [\n        {\n          \"seriesCode\": \"ABC\",\n          \"seriesSummary\": {\n            \"totalDevices\": 3,\n            \"passed\": 2,\n            \"failed\": 1\n          },\n          \"devices\": [\n            {\n              \"deviceId\": \"DEV-001\",\n              \"serialNumber\": \"ABC-001\",\n              \"status\": \"Passed\",\n              \"isOld\": false\n            },\n            {\n              \"deviceId\": \"DEV-002\",\n              \"serialNumber\": \"ABC-002\",\n              \"status\": \"Failed\",\n              \"isOld\": false\n            },\n            {\n              \"deviceId\": \"DEV-003\",\n              \"serialNumber\": \"ABC-003\",\n              \"status\": \"Passed\",\n              \"isOld\": true\n            }\n          ]\n        },\n        {\n          \"seriesCode\": \"ABB\",\n          \"seriesSummary\": {\n            \"totalDevices\": 2,\n            \"passed\": 1,\n            \"failed\": 1\n          },\n          \"devices\": [\n            {\n              \"deviceId\": \"DEV-004\",\n              \"serialNumber\": \"ABB-001\",\n              \"status\": \"Passed\",\n              \"isOld\": false\n            },\n            {\n              \"deviceId\": \"DEV-005\",\n              \"serialNumber\": \"ABB-002\",\n              \"status\": \"Failed\",\n              \"isOld\": true\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"batchId\": \"BATCH-0004\",\n      \"batchSummary\": {\n        \"totalDevices\": 3,\n        \"passed\": 2,\n        \"failed\": 1\n      },\n      \"series\": [\n        {\n          \"seriesCode\": \"XYZ\",\n          \"seriesSummary\": {\n            \"totalDevices\": 3,\n            \"passed\": 2,\n            \"failed\": 1\n          },\n          \"devices\": [\n            {\n              \"deviceId\": \"DEV-006\",\n              \"serialNumber\": \"XYZ-001\",\n              \"status\": \"Passed\",\n              \"isOld\": false\n            },\n            {\n              \"deviceId\": \"DEV-007\",\n              \"serialNumber\": \"XYZ-002\",\n              \"status\": \"Passed\",\n              \"isOld\": true\n            },\n            {\n              \"deviceId\": \"DEV-008\",\n              \"serialNumber\": \"XYZ-003\",\n              \"status\": \"Failed\",\n              \"isOld\": false\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouse Record",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Warehouse Record (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Dispatched\",\n  \"exitDate\": \"2026-03-20T15:00:00Z\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Warehouse Record (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Blocked\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Warehouse Record",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/batch/warehouse/{{recordId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "warehouse",
+                "{{recordId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Release",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Token {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"releaseId\": \"REL-0001\",\n  \"batchNumber\": \"BATCH-0001\",\n  \"releaseDate\": \"2026-03-17\",\n  \"releasedBy\": \"Helen\",\n  \"channels\": \"Distributor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch/releases/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "batch",
+                "releases"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "exec": [
+          "const rawBase = pm.environment.get('base_url') || pm.collectionVariables.get('base_url');",
+          "if (rawBase) {",
+          "  pm.environment.set('base_url', rawBase.replace(/\\/+$/, ''));",
+          "}"
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "user_id",
+      "value": ""
+    },
+    {
+      "key": "batchNumber",
+      "value": "BATCH-0001"
+    },
+    {
+      "key": "batchId",
+      "value": ""
+    },
+    {
+      "key": "deviceId",
+      "value": ""
+    },
+    {
+      "key": "warehouseRecordId",
+      "value": ""
+    }
+  ]
+}
